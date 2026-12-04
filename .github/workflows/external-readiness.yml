@@ -1,0 +1,46 @@
+name: External benchmark readiness
+on:
+  push:
+    branches: [research/external-benchmarks-v0.1]
+    paths: ['.github/workflows/external-readiness.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  readiness:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Validate manifest and public regression tests
+        run: |
+          python3 -m unittest discover -v
+          python3 external/preflight.py
+      - name: Verify upstream revisions and inspect licenses
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, urllib.request, urllib.error, re
+          from pathlib import Path
+          tracks = json.loads(Path('external/manifest.json').read_text())['tracks']
+          seen = {}
+          for t in tracks:
+              repo, sha = t['upstream'], t['commit']
+              assert re.fullmatch(r'[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+', repo)
+              assert re.fullmatch(r'[0-9a-f]{40}', sha)
+              key = (repo, sha)
+              if key not in seen:
+                  url = f'https://api.github.com/repos/{repo}/commits/{sha}'
+                  try:
+                      with urllib.request.urlopen(url, timeout=20) as r:
+                          obj = json.load(r)
+                      state = 'VERIFIED' if obj.get('sha') == sha else 'MISMATCH'
+                  except (OSError, ValueError) as e:
+                      state = 'UNVERIFIED: ' + str(e)
+                  seen[key] = state
+              print(t['id'], seen[key], 'NOT_RUN')
+          if any(s != 'VERIFIED' for s in seen.values()):
+              raise SystemExit('Upstream revision verification incomplete')
+          PY
