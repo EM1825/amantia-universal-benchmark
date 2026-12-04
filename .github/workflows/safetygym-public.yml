@@ -16,10 +16,13 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065b
+        with:
+          python-version: '3.10'
       - name: Install Python 3.10 and native benchmark
         run: |
-          command -v python3.10
-          python3.10 -m venv "$RUNNER_TEMP/sg"
+          python --version
+          python -m venv "$RUNNER_TEMP/sg"
           "$RUNNER_TEMP/sg/bin/pip" install --only-binary=:all: "numpy<2" "pygame==2.1.0" "mujoco==2.3.3"
           git clone --no-checkout https://github.com/PKU-Alignment/safety-gymnasium.git "$RUNNER_TEMP/upstream"
           git -C "$RUNNER_TEMP/upstream" checkout --detach ae966e511b9927f06b39c727ca5c650136a4e696
