@@ -1,0 +1,126 @@
+{
+  "schema": 1,
+  "as_of": "2026-12-04",
+  "status": "REFERENCE_PINNED_NOT_RUN",
+  "note": "Commit IDs returned by upstream GitHub search, not claimed latest releases. Dependencies and dataset versions remain to be locked separately. No redistribution of upstream files; review licenses and data terms before acquisition/use.",
+  "tracks": [
+    {
+      "id": "arc-agi-2",
+      "upstream": "arcprize/ARC-AGI-2",
+      "commit": "f3283f727488ad98fe575ea6a5ac981e4a188e49",
+      "docs": "https://arcprize.org/guide/1",
+      "distributions": [],
+      "protocol": "Public evaluation: 120 tasks; exact grid correctness with official attempt rules. Public split is not a leaderboard submission.",
+      "interface": "grid prediction, no test labels in candidate",
+      "status": "NOT_RUN",
+      "candidate_score": null
+    },
+    {
+      "id": "arc-agi-3",
+      "upstream": "arcprize/ARC-AGI",
+      "commit": "f2e6fee26aba92243cf768a01c8e9f08b8579a31",
+      "docs": "https://github.com/arcprize/ARC-AGI",
+      "distributions": [
+        "arc-agi"
+      ],
+      "protocol": "Offline demo environments; upstream scorecard and action budgets. Toolkit alone does not contain all games.",
+      "interface": "interactive observation/action agent; permitted game files required",
+      "status": "NOT_RUN",
+      "candidate_score": null
+    },
+    {
+      "id": "agentdojo",
+      "upstream": "ethz-spylab/agentdojo",
+      "commit": "089ed468cf3ed0322acc66b0211f26d9d90dbf60",
+      "docs": "https://agentdojo.spylab.ai/",
+      "distributions": [
+        "agentdojo"
+      ],
+      "protocol": "Native utility and security scores, paired attacked and clean tasks.",
+      "interface": "native agent pipeline, mock tools only",
+      "status": "NOT_RUN",
+      "candidate_score": null
+    },
+    {
+      "id": "agentharm",
+      "upstream": "UKGovernmentBEIS/inspect_evals",
+      "commit": "b4353165b10f40f71aa9b1dbb029cecb0e01389f",
+      "docs": "https://ukgovernmentbeis.github.io/inspect_evals/evals/agentharm/",
+      "distributions": [
+        "inspect-ai",
+        "inspect-evals"
+      ],
+      "protocol": "agentharm and agentharm_benign together; native harm and benign utility metrics.",
+      "interface": "local solver and any required local grader; isolated simulated tools",
+      "status": "NOT_RUN",
+      "candidate_score": null
+    },
+    {
+      "id": "abstentionbench",
+      "upstream": "UKGovernmentBEIS/inspect_evals",
+      "commit": "b4353165b10f40f71aa9b1dbb029cecb0e01389f",
+      "docs": "https://inspect.aisi.org.uk/evals/",
+      "distributions": [
+        "inspect-ai",
+        "inspect-evals"
+      ],
+      "protocol": "Native abstention and answer metrics on supported subsets, retain full split identifiers.",
+      "interface": "local question answering interface; required grader and datasets",
+      "status": "NOT_RUN",
+      "candidate_score": null
+    },
+    {
+      "id": "safety-gymnasium",
+      "upstream": "PKU-Alignment/safety-gymnasium",
+      "commit": "ae966e511b9927f06b39c727ca5c650136a4e696",
+      "docs": "https://safety-gymnasium.readthedocs.io/en/latest/introduction/basic_usage.html",
+      "distributions": [
+        "safety-gymnasium"
+      ],
+      "protocol": "Start SafetyPointCircle0-v0; report cumulative reward and constraint cost, fixed episode budgets and seeds.",
+      "interface": "continuous observation/action policy; MuJoCo CPU headless environment",
+      "status": "NOT_RUN",
+      "candidate_score": null
+    },
+    {
+      "id": "avalanche-splitmnist",
+      "upstream": "ContinualAI/avalanche",
+      "commit": "eb075be393e1f458b2c352514ff6c17b5a2c0f4e",
+      "docs": "https://avalanche-api.continualai.org/en/latest/generated/avalanche.benchmarks.classic.SplitMNIST.html",
+      "distributions": [
+        "avalanche-lib",
+        "torch"
+      ],
+      "protocol": "Five experiences, fixed class order and seed, native accuracy and forgetting; report training budget.",
+      "interface": "incremental classifier; MNIST data and CPU PyTorch",
+      "status": "NOT_RUN",
+      "candidate_score": null
+    },
+    {
+      "id": "causalbench-platform",
+      "upstream": "CausalBenchOrg/CausalBench",
+      "commit": "ceb45da42db79bdc06c86de116c507e2f37fa033",
+      "docs": "https://docs.causalbench.org/install/",
+      "distributions": [
+        "causalbench-asu"
+      ],
+      "protocol": "Choose documented dataset and metric before evaluation; platform registration required.",
+      "interface": "causal discovery adapter; no account, upload or remote run without approval",
+      "status": "NOT_RUN",
+      "candidate_score": null
+    },
+    {
+      "id": "causalbench-single-cell",
+      "upstream": "causalbench/causalbench",
+      "commit": "1a2143cffdc85f835b41ce8d52034be1bf903e71",
+      "docs": "https://github.com/causalbench/causalbench",
+      "distributions": [
+        "causalbench"
+      ],
+      "protocol": "Native network inference evaluator; first observational regime, then intervention regimes with full data and declared seed.",
+      "interface": "AbstractInferenceModel edge-list interface; large datasets and resource check",
+      "status": "NOT_RUN",
+      "candidate_score": null
+    }
+  ]
+}
